@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La naturel — Пространство массажа и SPA в Академическом | Екатеринбург</title>
+  <meta name="description" content="Студия массажа и SPA La naturel на пр. Академика Сахарова, 41. Рейтинг 5.0 на 2ГИС (214 отзывов). Массаж тела и лица, SPA-дни для двоих с качелью-гамаком и чаем. Онлайн-запись DIKIDI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --mist: #EAF0E9;
+      --cream: #FBF9F4;
+      --white: #FFFFFF;
+      --pine: #193026;
+      --sage: #486C56;
+      --muted: #5A6D62;
+      --gold: #AF8E58;
+      --line: #D4DFD3;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Manrope', -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--pine);
+      font-size: 15px;
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+    /* Floating Glass SPA Nav */
+    .nav-shell { position: sticky; top: 14px; z-index: 40; padding: 0 14px; margin-top: 14px; }
+    .nav-bar {
+      max-width: 1080px; margin: 0 auto;
+      background: rgba(251, 249, 244, 0.86); backdrop-filter: blur(14px);
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 10px 14px 10px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-style: italic; font-weight: 500; }
+    .nav-links { display: none; gap: 26px; font-size: 13.5px; color: var(--muted); }
+    .nav-links a:hover { color: var(--pine); }
+    @media (min-width: 820px) { .nav-links { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      background: var(--pine); color: #FBF9F4; border: 1px solid var(--pine); transition: 0.2s; white-space: nowrap;
+    }
+    .btn:hover { background: var(--sage); border-color: var(--sage); }
+    .btn-soft { background: var(--mist); color: var(--pine); border-color: var(--line); }
+    .btn-soft:hover { background: #DCE7DA; }
+    .btn-sm { padding: 9px 18px; font-size: 13px; }
+
+    /* Soft Organic Arch Hero */
+    .hero {
+      padding: 52px 0 72px;
+      background: linear-gradient(180deg, var(--mist) 0%, var(--cream) 100%);
+      margin-top: -76px; padding-top: 126px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr; gap: 36px; align-items: center;
+    }
+    @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.2fr 0.8fr; gap: 52px; } }
+    .kicker { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--sage); font-weight: 600; margin-bottom: 16px; }
+    .hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(42px, 6vw, 72px); line-height: 1.02; margin: 0 0 20px; font-weight: 400; }
+    .hero h1 em { font-style: italic; color: var(--sage); }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 520px; margin: 0 0 30px; }
+
+    /* Organic Arch Visual Panel (pure SVG + Typography, zero broken stock images) */
+    .arch-card {
+      background: var(--pine); color: #FBF9F4;
+      border-radius: 220px 220px 28px 28px;
+      padding: 48px 34px 36px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 18px;
+      box-shadow: 0 24px 56px rgba(25, 48, 38, 0.14);
+    }
+    .arch-card svg { width: 52px; height: 52px; color: #C5A978; opacity: 0.9; }
+    .arch-rating { font-family: 'Cormorant Garamond', serif; font-size: 48px; line-height: 1; color: #FBF9F4; }
+    .arch-meta { font-size: 13px; color: rgba(251,249,244,0.72); }
+    .arch-divider { width: 48px; height: 1px; background: rgba(197,169,120,0.45); }
+
+    /* SPA Rituals for Two (Tall Sanctuary Cards) */
+    .sec { padding: 68px 0; }
+    .sec-center { text-align: center; max-width: 640px; margin: 0 auto 40px; }
+    .sec-center h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 4.5vw, 50px); line-height: 1.08; margin: 0 0 12px; font-weight: 400; }
+    .sec-center p { margin: 0; color: var(--muted); }
+
+    .rituals-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 820px) { .rituals-grid { grid-template-columns: repeat(3, 1fr); } }
+    .ritual {
+      background: var(--white); border: 1px solid var(--line); border-radius: 26px; padding: 30px 26px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+    }
+    .ritual.hero-ritual { background: var(--mist); border-color: #BDD0BC; }
+    .r-dur {
+      display: inline-block; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600;
+      color: var(--sage); background: var(--white); padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line);
+    }
+    .ritual h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.15; margin: 14px 0 10px; font-weight: 500; }
+    .ritual p { margin: 0; font-size: 14px; color: var(--muted); }
+    .r-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--line); }
+    .r-price { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 600; }
+
+    /* Accordion SPA Menu (All 28 services, grouped cleanly) */
+    .acc-sec { padding: 68px 0; background: var(--mist); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .acc-list { display: flex; flex-direction: column; gap: 12px; max-width: 920px; margin: 0 auto; }
+    details.acc-group {
+      background: var(--white); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+    }
+    details.acc-group summary {
+      list-style: none; cursor: pointer; padding: 22px 26px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    details.acc-group summary::-webkit-details-marker { display: none; }
+    .acc-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 500; line-height: 1.15; }
+    .acc-right { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); flex-shrink: 0; }
+    .acc-plus {
+      width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--sage); transition: 0.2s;
+    }
+    details[open] .acc-plus { transform: rotate(45deg); background: var(--pine); color: #fff; border-color: var(--pine); }
+
+    .acc-body { border-top: 1px solid var(--line); padding: 6px 26px 14px; }
+    .acc-row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px;
+      padding: 14px 0; border-bottom: 1px solid #EEF2ED;
+    }
+    .acc-row:last-child { border-bottom: none; }
+    .acc-item-name { font-weight: 500; font-size: 15px; max-width: 620px; }
+    .acc-item-desc { width: 100%; font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .acc-item-price { font-weight: 700; font-size: 15.5px; color: var(--pine); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    /* Bamboo Whisk Gift Card */
+    .gift-banner {
+      max-width: 920px; margin: 48px auto 0;
+      background: var(--pine); color: #FBF9F4; border-radius: 26px; padding: 32px 34px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+    }
+
+    /* Warm Sanctuary Footer */
+    .contact-sec { padding: 68px 0 92px; }
+    @media (min-width: 768px) { .contact-sec { padding-bottom: 56px; } }
+    .contact-box {
+      max-width: 920px; margin: 0 auto; background: var(--white); border: 1px solid var(--line);
+      border-radius: 28px; padding: 36px; display: grid; grid-template-columns: 1fr; gap: 28px; align-items: center;
+    }
+    @media (min-width: 760px) { .contact-box { grid-template-columns: 1.2fr 0.8fr; } }
+
+    .mob-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(251,249,244,0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line); padding: 10px 16px; display: flex; gap: 10px;
+    }
+    .mob-bar .btn { flex: 1; }
+    @media (min-width: 768px) { .mob-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="nav-shell">
+    <nav class="nav-bar">
+      <a href="#top" class="logo">La naturel</a>
+      <div class="nav-links">
+        <a href="#rituals">SPA-дни</a>
+        <a href="#menu">Карта массажа</a>
+        <a href="#contacts">Контакты</a>
+      </div>
+      <a href="https://dikidi.net/780275" target="_blank" rel="noopener" class="btn btn-sm">Запись DIKIDI</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker">Академический · пр. Академика Сахарова, 41</div>
+          <h1>Тишина, тепло и <em>глубокий SPA-отдых</em></h1>
+          <p>
+            Массаж тела и лица, моделирование фигуры и трёхчасовые SPA-дни для одного и для двоих —
+            с обёртыванием в термоодеяле, отдыхом в качели-гамаке, тонизирующим чаем и вкусным комплиментом.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="https://dikidi.net/780275" target="_blank" rel="noopener" class="btn">Записаться в DIKIDI</a>
+            <a href="#menu" class="btn btn-soft">Смотреть меню (28)</a>
+          </div>
+        </div>
+
+        <div class="arch-card">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M32 56C32 56 14 43 14 25C14 14 23 8 32 8C41 8 50 14 50 25C50 43 32 56 32 56Z"/>
+            <path d="M32 16V50M32 28L22 21M32 36L42 29"/>
+          </svg>
+          <div class="arch-rating">5.0 ★</div>
+          <div class="arch-meta">214 отзывов гостей на 2ГИС</div>
+          <div class="arch-divider"></div>
+          <div style="font-size:14px; color:rgba(251,249,244,0.88);">Спина 40 мин — 1 850 ₽<br>Всё тело 60 мин — 2 900 ₽<br>SPA-день для двоих — 13 500 ₽</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="rituals">
+      <div class="wrap">
+        <div class="sec-center">
+          <div class="kicker">Для свидания, отдыха и подарка</div>
+          <h2>SPA-дни для одного и для двоих</h2>
+          <p>Полная перезагрузка без спешки: расслабляющий массаж, скрабирование, термоодеяло, качель-гамак и чайная церемония.</p>
+        </div>
+
+        <div class="rituals-grid">
+          <div class="ritual hero-ritual">
+            <div>
+              <span class="r-dur">Для двоих · 3 часа</span>
+              <h3>SPA-день для двоих</h3>
+              <p>Расслабляющий массаж тела, скрабирование, обёртывание в термоодеяле, массаж лица + маска, отдых в качели-гамаке, тонизирующий чай и вкусный комплимент.</p>
+            </div>
+            <div class="r-foot">
+              <span class="r-price">13 500 ₽</span>
+              <a href="https://dikidi.net/780275" target="_blank" rel="noopener" class="btn btn-sm">Выбрать дату</a>
+            </div>
+          </div>
+
+          <div class="ritual">
+            <div>
+              <span class="r-dur">Для двоих · 2,5 часа</span>
+              <h3>«Оздоровительный» или «Уходовый»</h3>
+              <p>На выбор: расслабляющий массаж тела + массаж лица с маской либо массаж + скраб и обёртывание в термоодеяле. Чай и комплимент включены.</p>
+            </div>
+            <div class="r-foot">
+              <span class="r-price">10 500 ₽</span>
+              <a href="https://dikidi.net/780275" target="_blank" rel="noopener" class="btn btn-soft btn-sm">Записаться</a>
+            </div>
+          </div>
+
+          <div class="ritual">
+            <div>
+              <span class="r-dur">Для одного · 3 часа</span>
+              <h3>SPA-день Maxi</h3>
+              <p>Трёхчасовая программа восстановления: расслабляющий массаж тела, скраб, обёртывание, массаж лица и завершающая маска.</p>
+            </div>
+            <div class="r-foot">
+              <span class="r-price">7 200 ₽</span>
+              <a href="https://dikidi.net/780275" target="_blank" rel="noopener" class="btn btn-soft btn-sm">Записаться</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="acc-sec" id="menu">
+      <div class="wrap">
+        <div class="sec-center">
+          <div class="kicker">Полное меню студии</div>
+          <h2>Массаж, SPA и эстетика</h2>
+          <p>Раскройте нужное направление, чтобы увидеть длительность и стоимость у мастера и топ-мастера.</p>
+        </div>
+
+        <div class="acc-list" id="accList"></div>
+
+        <div class="gift-banner">
+          <div style="max-width:580px;">
+            <div style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.16em; color:#C5A978; font-weight:600; margin-bottom:6px;">Подарок от мастера</div>
+            <div class="serif" style="font-size:32px; line-height:1.12; margin-bottom:6px;">Массаж бамбуковым веником — в подарок</div>
+            <div style="font-size:14px; color:rgba(251,249,244,0.75);">При записи к мастеру Валерию проработка бамбуковым веником идёт в подарок (1 ₽ в системе записи).</div>
+          </div>
+          <a href="https://dikidi.net/780275" target="_blank" rel="noopener" class="btn" style="background:#C5A978; color:#193026; border-color:#C5A978;">Записаться к Валерию</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-sec" id="contacts">
+      <div class="wrap">
+        <div class="contact-box">
+          <div>
+            <div class="kicker" style="margin-bottom:8px;">Ждём вас в Академическом</div>
+            <h2 class="serif" style="font-size:36px; line-height:1.1; margin:0 0 14px; font-weight:400;">пр. Академика Сахарова, 41</h2>
+            <p style="margin:0 0 18px; color:var(--muted);">Телефон: <a href="tel:+79221056677" style="color:var(--pine); font-weight:600;">+7 (922) 105-66-77</a></p>
+            <div style="display:flex; flex-wrap:wrap; gap:8px;">
+              <a href="https://wa.me/79965959539" target="_blank" rel="noopener" class="btn btn-soft btn-sm">WhatsApp</a>
+              <a href="https://t.me/+79965959539" target="_blank" rel="noopener" class="btn btn-soft btn-sm">Telegram</a>
+              <a href="https://2gis.com/firm/70000001062963226" target="_blank" rel="noopener" class="btn btn-soft btn-sm">2ГИС (5.0 ★)</a>
+            </div>
+          </div>
+          <div style="background:var(--mist); border-radius:20px; padding:24px; text-align:center;">
+            <div style="font-size:13px; color:var(--muted); margin-bottom:10px;">Свободные окна на сегодня и выходные</div>
+            <a href="https://dikidi.net/780275" target="_blank" rel="noopener" class="btn" style="width:100%;">Открыть расписание DIKIDI</a>
+          </div>
+        </div>
+        <div style="text-align:center; font-size:12.5px; color:var(--muted); margin-top:26px;">© La naturel · Массаж и SPA · Екатеринбург, пр. Академика Сахарова, 41</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mob-bar">
+    <a href="tel:+79221056677" class="btn btn-soft btn-sm">Позвонить</a>
+    <a href="https://dikidi.net/780275" target="_blank" rel="noopener" class="btn btn-sm">Запись DIKIDI</a>
+  </div>
+
+  <script>
+    const CATALOG = [{"name": "Массаж лица", "items": [{"title": "Массаж лица: скульптурный, буккальный, лимфодренажный, китайский гуаша", "desc": "", "price": "2 750 ₽"}, {"title": "Массаж лица ( топ-мастер)", "desc": "Включает а себя проработку Шейно-воротниковой зоны, комбинирование техник.", "price": "3 300 ₽"}]}, {"name": "Массаж тела. Общеукрепляющий, классический, спортивный, лимфодренажный, расслабляющий", "items": [{"title": "Спина (40 минут)", "desc": "", "price": "1 850 ₽"}, {"title": "Спина (40 минут), топ-мастер", "desc": "", "price": "2 100 ₽"}, {"title": "Все тело (60 минут)", "desc": "", "price": "2 900 ₽"}, {"title": "Массаж тела (60 минут), топ-мастер", "desc": "", "price": "3 200 ₽"}, {"title": "Все тело (90 минут)", "desc": "", "price": "3 950 ₽"}, {"title": "Все тело (90 минут), топ-мастер", "desc": "", "price": "4 250 ₽"}, {"title": "Массаж тела 120 минут", "desc": "", "price": "5 050 ₽"}, {"title": "Массаж тела (120 мин), топ-мастер", "desc": "", "price": "5 300 ₽"}, {"title": "Комплекс тело+лицо. Включает в себя массаж тела 60 минут, массаж лица 40 минут +маска", "desc": "", "price": "5 000 ₽"}, {"title": "Комплекс тело+лицо. Топ-мастер. Включает в себя массаж тела 60 минут, массаж лица 40 минут +маска, топ-мастер", "desc": "", "price": "5 300 ₽"}, {"title": "Массаж бамбуковым веником", "desc": "При записи к мастеру Валерию - массаж бамбуковым веником - в подарок!", "price": "1 ₽"}]}, {"name": "SPA-процедуры", "items": [{"title": "Обёртывание дополнительно к массажу", "desc": "", "price": "1 600 ₽"}, {"title": "Скраб дополнительно к массажу", "desc": "", "price": "1 400 ₽"}, {"title": "SPA -день maxi , 3 часа. Включает в себя массаж тела расслабляющий, скраб, обёртывание, массаж лица, маска", "desc": "", "price": "7 200 ₽"}, {"title": "SPA-день «Уходовый», 120 минут. Включает в себя расслабляющий массаж тела или лица, скраб всего тела и обёртывание по типу кожи.", "desc": "", "price": "5 650 ₽"}, {"title": "SPA-день для двоих, 3 часа. Включает в себя: расслабляющий массаж тела, скрабирование , обёртывание в термоодеяле, массаж лица + маска, отдых в качели-гамаке, тонизирующий чай и вкусный комплимент", "desc": "", "price": "13 500 ₽"}, {"title": "Комплекс «Оздоровительный для двоих», 2,5 часа .Включает в себя: Расслабляющий массаж тела и массаж лица+маска, расслабляющий чай и вкусный комплимент", "desc": "", "price": "10 500 ₽"}, {"title": "Комплекс «Уходовый для двоих», 2,5 часа .Включает в себя: Расслабляющий массаж тела или лица, скрабирование, обёртывание в термоодеяле, расслабляющий чай и вкусный комплимент", "desc": "", "price": "10 500 ₽"}]}, {"name": "Коррекция фигуры", "items": [{"title": "Коррекция фигуры 60 мин ( антицеллюлитный, моделирующий массаж), 60 минут", "desc": "", "price": "3 200 ₽"}, {"title": "Коррекция фигуры. 90 мин Антицеллюлитный, моделирующий массаж, 90 минут", "desc": "", "price": "4 200 ₽"}, {"title": "Коррекция фигуры 120 мин ( антицеллюлитный, моделирующий массаж), 120 минут", "desc": "", "price": "5 200 ₽"}, {"title": "Антицеллюлитный комплекс 90 минут: включает в себя антицеллюлитный массаж 2-х зон, скраб и обёртывание", "desc": "", "price": "4 200 ₽"}, {"title": "Антицеллюлитный комплекс 120 минут: включает в себя антицеллюлитный массаж всего тела, скраб и обёртывание", "desc": "", "price": "4 750 ₽"}]}, {"name": "Эстетические процедуры для лица и шеи", "items": [{"title": "Уходовый комплекс, 90-120 минут. Включает в себя этап очищения, массаж лица, пилинг или фракционную мезотерапию, успокаивающую маску", "desc": "", "price": "7 200 ₽"}, {"title": "Пилинг и маска, 40 минут", "desc": "", "price": "4 800 ₽"}, {"title": "Фракционная мезотерапия и маска, 40 минут", "desc": "", "price": "4 800 ₽"}]}];
+    const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+    document.getElementById("accList").innerHTML = CATALOG.map((c, idx) => `
+      <details class="acc-group" ${idx <= 1 ? "open" : ""}>
+        <summary>
+          <span class="acc-title">${esc(c.name)}</span>
+          <span class="acc-right"><span>${c.items.length} услуг</span><span class="acc-plus">+</span></span>
+        </summary>
+        <div class="acc-body">
+          ${c.items.map(it => `
+            <div class="acc-row">
+              <div class="acc-item-name">${esc(it.title)}</div>
+              <div class="acc-item-price">${esc(it.price)}</div>
+              ${it.desc ? `<div class="acc-item-desc">${esc(it.desc)}</div>` : ""}
+            </div>
+          `).join("")}
+        </div>
+      </details>
+    `).join("");
+  </script>
+</body>
+</html>
